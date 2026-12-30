@@ -1,0 +1,12 @@
+:root{--ink:#14283c;--paper:#f3f6f8;--card:#fff;--in:#17735f;--out:#b83b5e;--line:#d5dee6}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;background:var(--ink);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}header a{color:#fff}
+main{max-width:60rem;margin:auto;padding:1rem}form{display:inline}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+input,select,button{font:inherit;padding:.35rem .6rem}button{cursor:pointer}
+.totals,.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-bottom:1rem}
+.totals b{display:block;font-size:2rem}.income{color:var(--in)}.expense{color:var(--out)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+progress{width:100%}

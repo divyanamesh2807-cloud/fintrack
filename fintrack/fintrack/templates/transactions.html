@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>{% if editing %}Edit transaction{% else %}Transactions{% endif %}</h1>
+<form method="post" class="card row">{% csrf_token %}{{ form.as_p }}<button>Save</button></form>
+<div class="scroll"><table><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr>
+{% for t in rows %}<tr><td>{{ t.date }}</td><td>{{ t.category }}</td><td>{{ t.note }}</td><td class="{{ t.kind }}">{% if t.kind == "expense" %}−{% else %}+{% endif %}₹{{ t.amount }}</td><td><a href="{% url 'edit' t.pk %}">Edit</a><form method="post" action="{% url 'delete' t.pk %}">{% csrf_token %}<button>Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="5">No transactions yet. Add your first one above.</td></tr>{% endfor %}</table></div>{% endblock %}

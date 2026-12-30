@@ -1,0 +1,3 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinTrack</title><link rel="stylesheet" href="{% static 'app.css' %}"></head><body>
+<header><strong>FinTrack</strong>{% if user.is_authenticated %}<nav><a href="/">Dashboard</a><a href="/transactions/">Transactions</a><a href="/budgets/">Budgets</a><a href="/export.csv">Export CSV</a><form method="post" action="/logout/">{% csrf_token %}<button>Log out</button></form></nav>{% endif %}</header>
+<main>{% block content %}{% endblock %}</main></body></html>

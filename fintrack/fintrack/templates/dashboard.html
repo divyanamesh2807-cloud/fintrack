@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<h1>This month</h1>
+<section class="totals"><p>Income<b class="income">₹{{ income }}</b></p><p>Expenses<b class="expense">₹{{ expense }}</b></p><p>Balance<b>₹{{ balance }}</b></p></section>
+<section class="charts"><div class="card"><h2>Spending by category</h2><canvas id="cat"></canvas></div><div class="card"><h2>Last 6 months</h2><canvas id="trend"></canvas></div></section>
+<h2>Budgets</h2>{% for b in budgets %}<p>{{ b.category }}: ₹{{ b.spent }} of ₹{{ b.limit }} {% if b.over %}<strong class="expense">Over budget</strong>{% endif %}<br><progress value="{{ b.spent }}" max="{{ b.limit }}"></progress></p>{% empty %}<p><a href="/budgets/">Set your first budget</a></p>{% endfor %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+fetch("/api/summary/").then(r => r.json()).then(d => {
+  new Chart(document.getElementById("cat"), {type: "doughnut", data: {labels: Object.keys(d.categories), datasets: [{data: Object.values(d.categories)}]}});
+  new Chart(document.getElementById("trend"), {type: "bar", data: {labels: d.trend.map(t => t.month), datasets: [
+    {label: "Income", data: d.trend.map(t => t.income), backgroundColor: "#17735f"},
+    {label: "Expenses", data: d.trend.map(t => t.expense), backgroundColor: "#b83b5e"}]}});
+});
+</script>{% endblock %}
